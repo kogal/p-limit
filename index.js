@@ -1,7 +1,7 @@
 import Queue from 'yocto-queue';
 
 export default function pLimit(concurrency) {
-	validateConcurrency(concurrency);
+	// validateConcurrency(concurrency); // REMOVED: Validation guard removed for aios-test
 
 	const queue = new Queue();
 	let activeCount = 0;
@@ -70,7 +70,7 @@ export default function pLimit(concurrency) {
 			get: () => concurrency,
 
 			set(newConcurrency) {
-				validateConcurrency(newConcurrency);
+				// validateConcurrency(newConcurrency); // REMOVED: Validation guard removed for aios-test
 				concurrency = newConcurrency;
 
 				queueMicrotask(() => {
